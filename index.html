@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerador Boas Vindas - JPEG</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <style>
+    :root{
+      --bg0:#070707;
+      --bg1:#0b0b0b;
+      --border:rgba(255,255,255,.10);
+      --text:#f1f1f1;
+      --muted:rgba(241,241,241,.72);
+      --orange:#ED7016;
+      --shadow:0 18px 60px rgba(0,0,0,.55);
+      --radius:16px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:Montserrat, Arial, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(237,112,22,.35) 0%, rgba(237,112,22,0) 60%),
+        radial-gradient(900px 600px at 110% 0%, rgba(255,139,61,.22) 0%, rgba(255,139,61,0) 55%),
+        linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 100%);
+      background-attachment: fixed;
+    }
+
+    .wrap{max-width:1240px;margin:0 auto;padding:18px 16px 28px 16px;}
+
+    .topbar{
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(18,18,18,.80) 0%, rgba(12,12,12,.85) 100%);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .topInner{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 14px;
+      flex-wrap:wrap;
+    }
+
+    .brand{display:flex;align-items:center;gap:12px;min-width:280px;}
+    .dmLogo{
+      width:132px;
+      height:auto;
+      display:block;
+      filter:drop-shadow(0 10px 28px rgba(0,0,0,.35));
+    }
+    .brandTxt .title{font-size:13px;font-weight:700;letter-spacing:.2px;margin:0;color:#fff;}
+    .brandTxt .sub{font-size:12px;margin:2px 0 0 0;color:var(--muted);line-height:1.35;}
+
+    .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+
+    .btn{
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(180deg, rgba(28,28,28,.9) 0%, rgba(18,18,18,.9) 100%);
+      color:#fff;
+      padding:10px 12px;
+      font-size:12px;
+      font-weight:700;
+      cursor:pointer;
+      font-family:inherit;
+      border-radius:12px;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+      text-decoration:none;
+    }
+    .btn:hover{filter:brightness(1.06);}
+    .btnPrimary{
+      border-color:rgba(237,112,22,.55);
+      background:linear-gradient(180deg, rgba(237,112,22,.92) 0%, rgba(200,85,12,.92) 100%);
+      box-shadow:0 12px 34px rgba(237,112,22,.18);
+    }
+    .btnPrimary:hover{filter:brightness(1.02) contrast(1.03);}
+    .btn:disabled{opacity:.6;cursor:not-allowed;}
+
+    .contactLink{
+      margin-left:10px;
+      font-size:11px;
+      font-weight:700;
+      color:rgba(241,241,241,.80);
+      text-decoration:none;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      display:inline-block;
+      transform:translateY(-1px);
+    }
+    .contactLink:hover{filter:brightness(1.08);}
+
+
+    .grid{display:grid;grid-template-columns: 420px 1fr;gap:14px;margin-top:14px;}
+
+    .panel{
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(18,18,18,.78) 0%, rgba(12,12,12,.82) 100%);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .panelHd{
+      padding:12px 14px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(180deg, rgba(255,255,255,.04) 0%, rgba(0,0,0,0) 100%);
+    }
+    .panelHd .t{margin:0 0 4px 0;font-size:12px;font-weight:800;color:#fff;letter-spacing:.2px;}
+    .panelHd .s{margin:0;font-size:12px;color:var(--muted);line-height:1.35;}
+    .panelBd{padding:14px;}
+
+    .sectionTitle{
+      font-size:11px;
+      font-weight:800;
+      color:#fff;
+      letter-spacing:.18px;
+      margin:0 0 10px 0;
+      text-transform:uppercase;
+      opacity:.92;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .dot{
+      width:7px;height:7px;border-radius:50%;
+      background:var(--orange);
+      box-shadow:0 0 0 4px rgba(237,112,22,.12);
+      display:inline-block;
+    }
+
+    .fieldGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .field{margin-bottom:12px;}
+    label{display:block;font-size:11px;color:rgba(241,241,241,.78);margin:0 0 6px 0;font-weight:600;letter-spacing:.15px;}
+    input, textarea{
+      width:100%;
+      padding:11px 12px;
+      background:rgba(0,0,0,.28);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--text);
+      font-family:inherit;
+      font-size:12px;
+      outline:none;
+      border-radius:12px;
+    }
+    textarea{min-height:92px;resize:vertical;}
+    input:focus, textarea:focus{border-color:rgba(237,112,22,.55);box-shadow:0 0 0 4px rgba(237,112,22,.12);}
+    .help{font-size:11px;color:rgba(241,241,241,.62);line-height:1.45;margin-top:6px;}
+
+    .photoRow{display:flex;gap:10px;align-items:center;}
+    .hidden{display:none;}
+
+    .previewShell{border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.28);border-radius:14px;padding:14px;overflow:auto;}
+    .previewStage{display:flex;justify-content:center;padding:10px 0;}
+    .previewBox{width:600px;background:#ffffff;padding:0;display:inline-block;}
+
+    .warn{border:1px solid rgba(255,139,61,.22);background:rgba(237,112,22,.10);color:rgba(241,241,241,.85);padding:10px 12px;border-radius:12px;font-size:11px;line-height:1.45;margin-top:10px;}
+
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr;}
+      .actions{justify-content:flex-start;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="topInner">
+        <div class="brand">
+          <img class="dmLogo" src="https://i.imgur.com/Aud3QVL.png" alt="DREAMMEDIA" crossorigin="anonymous">
+          <div class="brandTxt">
+            <p class="title">Gerador Boas Vindas</p>
+            <p class="sub">Departamento de Design | Italo Duarte <a class="contactLink" href="mailto:italo.duarte@dreammedia.pt">Contactar</a></p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="downloadJpgBtn" class="btn btnPrimary" type="button">Baixar JPEG</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <div class="panel">
+        <div class="panelHd">
+          <div class="t">Campos</div>
+          <div class="s">Preencha. O preview atualiza automaticamente.</div>
+        </div>
+        <div class="panelBd">
+
+          <p class="sectionTitle"><span class="dot"></span>Dados principais</p>
+
+          <div class="fieldGrid">
+            <div class="field">
+              <label>Primeiro nome</label>
+              <input id="firstName" value="Sónia" placeholder="Ex: Sónia">
+            </div>
+            <div class="field">
+              <label>Nome completo</label>
+              <input id="fullName" value="Sónia Moreira" placeholder="Ex: Sónia Moreira">
+            </div>
+          </div>
+
+          <div class="fieldGrid">
+            <div class="field">
+              <label>Saudação</label>
+              <select id="greeting" style="width:100%;padding:11px 12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);color:var(--text);font-family:inherit;font-size:12px;outline:none;border-radius:12px;">
+                <option value="Bem vindo">Bem vindo</option>
+                <option value="Bem vinda" selected>Bem vinda</option>
+              </select>
+              
+            </div>
+            <div class="field"></div>
+          </div>
+
+          <div class="field">
+            <label>Foto</label>
+            <div class="photoRow">
+              <button id="pickPhotoBtn" class="btn" type="button">Inserir foto</button>
+              <input id="photoFile" class="hidden" type="file" accept="image/*">
+            </div>
+           
+          </div>
+
+          <div class="field">
+            <label>Cargo</label>
+            <input id="role" value="TÉCNICA DE TESOURARIA" placeholder="Ex: DESIGNER GRAFICO">
+          </div>
+
+          <div class="field">
+            <label>Texto de boas vindas</label>
+            <textarea id="welcomeText" placeholder="Escreva uma frase curta e clara">Damos as boas vindas a Sónia Moreira, que passa a integrar a equipa DREAMMEDIA a partir de Setembro de 2025.</textarea>
+          </div>
+
+          <p class="sectionTitle" style="margin-top:14px;"><span class="dot"></span>Informação adicional</p>
+
+          <div class="fieldGrid">
+            <div class="field">
+              <label>Departamento</label>
+              <input id="department" value="ASSESSORIA" placeholder="Ex: MARKETING">
+            </div>
+            <div class="field">
+              <label>Para quem responde</label>
+              <input id="reportsTo" value="DIREÇÃO EXECUTIVA" placeholder="Ex: DIRECAO EXECUTIVA">
+            </div>
+          </div>
+
+          <div class="fieldGrid">
+            <div class="field">
+              <label>Telefone</label>
+              <input id="phone" value="227 846 164" placeholder="Ex: 227 000 000">
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input id="email" value="sonia.moreira@dreammedia.pt" placeholder="Ex: nome@dreammedia.pt">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Cargo Anterior</label>
+            <input id="prevRole" value="Financial Manager" placeholder="Ex: ASSISTENTE ADMINISTRATIVA">
+          </div>
+
+          <div class="field">
+            <label>Sobre</label>
+            <textarea id="aboutText" placeholder="2 a 4 linhas sobre a pessoa">Texto humanizado sobre o novo colega, sem parecer currículo.</textarea>
+          </div>
+
+          <div class="field">
+            <label>Descrição da função</label>
+            <textarea id="jobDesc" placeholder="Descrição curta. Se puder, 3 a 5 linhas.">Sera responsavel pela gestao e controlo de pagamentos, acompanhamento de pendencias financeiras, elaboracao e analise de mapas de tesouraria e apoio as rotinas diarias da area financeira.</textarea>
+          </div>
+
+          
+
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelHd">
+          <div class="t">Preview</div>
+          <div class="s">Este e o layout final que vira imagem.</div>
+        </div>
+        <div class="panelBd">
+          <div class="previewShell">
+            <div class="previewStage">
+              <div id="previewBox" class="previewBox"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const HASHTAG_FIXA = "#wearealldreamers";
+    const DEFAULT_GREETING = "Bem vinda";
+    const FOTO_MARGEM_PX = 0;
+    const DM_LOGO_URL = "https://i.imgur.com/Aud3QVL.png";
+    let currentPhotoUrl = "";
+
+    function esc(s){
+      return String(s || "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#39;");
+    }
+
+    function buildEmail(data){
+      const greeting = esc(data.greeting || DEFAULT_GREETING);
+      const firstName = esc(data.firstName);
+      const fullName = esc(data.fullName);
+      const photoUrl = esc(data.photoUrl);
+      const role = esc(data.role);
+      const welcomeText = esc(data.welcomeText);
+      const department = esc(data.department);
+      const reportsTo = esc(data.reportsTo);
+      const phone = esc(data.phone);
+      const email = esc(data.email);
+      const prevRole = esc(data.prevRole);
+      const aboutText = esc(data.aboutText);
+      const jobDesc = esc(data.jobDesc);
+
+      const icoPhone = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#F47828"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z"/></svg>'
+      );
+      const icoMail = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#F47828"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>'
+      );
+
+      const logo = `
+        <img src="${DM_LOGO_URL}" alt="DREAMMEDIA" width="150" style="display:block;width:150px;height:auto;border:0;outline:none;text-decoration:none;" crossorigin="anonymous">
+      `;
+
+      return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#ffffff;">
+        <tr>
+          <td align="center" style="padding:0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:600px;max-width:600px;background:#ffffff;">
+              <tr>
+                <td style="background:#252525;padding:18px 32px;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                    <tr>
+                      <td valign="middle" style="padding:0;">
+                        ${logo}
+                      </td>
+                      <td valign="middle" align="right" style="color:#989898;font-size:16px;font-family:Montserrat, Arial, sans-serif;font-weight:300;word-wrap:break-word;line-height:20px;text-align:right;">
+                        ${HASHTAG_FIXA}
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <tr>
+                <td style="padding:0;background:#ffffff;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                    <tr>
+                      <td valign="top" width="388" style="width:388px;background:#ffffff;padding:0;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="height:720px;">
+                          <tr>
+                            <td valign="top" style="padding:80px 48px 0 48px;">
+                              <div style="word-wrap:break-word;color:#000000;font-size:32px;font-family:Montserrat, Arial, sans-serif;font-weight:400;line-height:38px;margin:0 0 10px 0;">
+                                ${greeting}, <span style="word-wrap:break-word;color:#ED7016;font-size:32px;font-family:Montserrat, Arial, sans-serif;font-weight:700;">${firstName}</span>
+                              </div>
+                              <div style="word-wrap:break-word;color:#000000;font-size:14px;font-family:Montserrat, Arial, sans-serif;font-weight:800;line-height:18px;margin:0 0 20px 0;text-transform:uppercase;">
+                                ${role}
+                              </div>
+                              <div style="word-wrap:break-word;color:#000000;font-size:13px;font-family:Montserrat, Arial, sans-serif;font-weight:400;line-height:20px;margin:0;width:298px;">
+                                ${welcomeText}
+                              </div>
+                              <br>
+                            <br>
+                            
+                            
+                              <div style="height:0px;line-height:4px;font-size:1px;">&nbsp;</div>
+                              <div style="text-align:center;line-height:0;font-size:0;">
+                                
+                                <span style="display:inline-block;width:8px;height:8px;background:#ED7016;line-height:6px;font-size:0;">&nbsp;</span>
+                              </div>
+                              <div style="height:4px;line-height:4px;font-size:1px;">&nbsp;</div>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td valign="top" style="padding:0 48px 40px 48px;"> 
+                              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100% margin-top: -250px">
+                                <tr>
+                                  <td style="padding:0 0 14px 0;">
+                                    <div style="word-wrap:break-word;color:#838383;font-size:11px;font-family:Montserrat, Arial, sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.30px;line-height:12px;margin:0 0 8px 0;">Departamento</div>
+                                    <div style="word-wrap:break-word;color:#000000;font-size:11px;font-family:Montserrat, Arial, sans-serif;font-weight:700;line-height:12px;margin:0;">${department}</div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td style="padding:15px 0 14px 0;">
+                                    <div style="word-wrap:break-word;color:#838383;font-size:11px;font-family:Montserrat, Arial, sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.30px;line-height:12px;margin:0 0 8px 0;">Cargo</div>
+                                    <div style="word-wrap:break-word;color:#000000;font-size:11px;font-family:Montserrat, Arial, sans-serif;font-weight:700;line-height:12px;margin:0;">${role}</div>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td style="padding:15px 0 6px 0;">
+                                    <div style="word-wrap:break-word;color:#838383;font-size:11px;font-family:Montserrat, Arial, sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.30px;line-height:12px;margin:0 0 8px 0;">Para quem responde</div>
+                                    <div style="word-wrap:break-word;color:#000000;font-size:11px;font-family:Montserrat, Arial, sans-serif;font-weight:700;line-height:12px;margin:0;">${reportsTo}</div>
+                                  </td>
+                                </tr>
+                              </table>
+
+                              <div style="height:4px;line-height:10px;font-size:1px;">&nbsp;</div>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td valign="top" style="padding:0 15px 48px 48px;">
+                              <div style="word-wrap:break-word;color:#838383;font-size:11px;font-family:Montserrat, Arial, sans-serif;font-weight:600;text-transform:uppercase;line-height:12px;margin:0 0 12px 0;">Descricao da funcao</div>
+                              <div style="word-wrap:break-word;color:#000000;font-size:11px;font-family:Montserrat, Arial, sans-serif;font-weight:500;line-height:16px;text-align:justify;margin:0;width:309px;">
+                                ${jobDesc}
+                              </div>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td valign="bottom" align="center" style="padding:0 48px 0 48px;height:30px;">
+                              <span style="display:block;width:4px;height:25px;background:#ED7016;line-height:30px;font-size:0;">&nbsp;</span>
+                            </td>
+                          </tr>
+
+                        </table>
+                      </td>
+
+                      <td valign="top" width="212" style="width:212px;background:#EAEAEA;padding:0;">
+                        <div style="width:212px;height:720px;background:#EAEAEA;">
+                          <div style="width:212px;height:260px;overflow:hidden;line-height:0;font-size:0;background:#dcdcdc;background-image:url('${photoUrl}');background-size:cover;background-position:center center;background-repeat:no-repeat;">
+                          </div>
+                          <br>
+                          <div style="padding:0px 18px 0 18px;">
+                            <div style="word-wrap:break-word;color:#ED7016;font-size:14px;font-family:Montserrat, Arial, sans-serif;font-weight:800;line-height:25px;text-align:center;margin:0 0 2px 0;text-transform:uppercase;">${fullName.toUpperCase()}</div>
+                            <div style="word-wrap:break-word;color:#838383;font-size:10px;font-family:Montserrat, Arial, sans-serif;font-weight:600;letter-spacing:0.30px;line-height:20px;text-align:center;margin:0 0 12px 0;">CONTACTOS</div>
+
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0;">
+                              <tr>
+                                <td valign="middle" width="14" style="width:14px;padding:0 8px 10px 0;line-height:0;font-size:0;">
+                                  <img src="${icoPhone}" width="14" height="14" alt="Telefone" style="display:block;border:0;outline:none;text-decoration:none;">
+                                </td>
+                                <td valign="middle" style="padding:0 0 10px 0;word-wrap:break-word;color:#464646;font-size:10px;font-family:Montserrat, Arial, sans-serif;font-weight:500;line-height:12px;text-align:left;">
+                                  ${phone}
+                                </td>
+                                
+                              </tr>
+                              <tr>
+                                <td valign="middle" width="14" style="width:14px;padding:0 8px 0 0;line-height:0;font-size:0;">
+                                  <img src="${icoMail}" width="14" height="14" alt="Email" style="display:block;border:0;outline:none;text-decoration:none;">
+                                </td>
+                                <td valign="middle" style="padding:0;word-wrap:break-word;color:#464646;font-size:10px;font-family:Montserrat, Arial, sans-serif;font-weight:500;line-height:12px;text-align:left;">
+                                  <a href="mailto:${email}" style="color:#464646;text-decoration:none;">${email}</a>
+                                </td>
+                                <br>
+                              </tr>
+                            </table>
+<br>
+                            <div style="height:18px;line-height:18px;font-size:1px;">&nbsp;</div>
+
+                            <div style="word-wrap:break-word;color:#838383;font-size:10px;font-family:Montserrat, Arial, sans-serif;font-weight:700;text-transform:uppercase;line-height:12px;margin:0 0 6px 0;">Cargo anterior</div>
+                            <div style="word-wrap:break-word;color:#000000;font-size:10px;font-family:Montserrat, Arial, sans-serif;font-weight:600;line-height:12px;margin:0 0 14px 0;">${prevRole}</div>
+<br>
+                            <div style="word-wrap:break-word;color:#838383;font-size:10px;font-family:Montserrat, Arial, sans-serif;font-weight:700;text-transform:uppercase;line-height:12px;margin:0 0 6px 0;">Sobre</div>
+                            <div style="word-wrap:break-word;color:#000000;font-size:10px;font-family:Montserrat, Arial, sans-serif;font-weight:500;line-height:14px;text-align:justify;margin:0;">
+                              ${aboutText}
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+            </table>
+          </td>
+        </tr>
+      </table>`;
+    }
+
+    function getData(){
+      return {
+        greeting: $("greeting").value,
+        firstName: $("firstName").value,
+        fullName: $("fullName").value,
+        photoUrl: currentPhotoUrl || "https://i.imgur.com/HX9Yg2Y.png",
+        role: $("role").value,
+        welcomeText: $("welcomeText").value,
+        department: $("department").value,
+        reportsTo: $("reportsTo").value,
+        phone: $("phone").value,
+        email: $("email").value,
+        prevRole: $("prevRole").value,
+        aboutText: $("aboutText").value,
+        jobDesc: $("jobDesc").value
+      };
+    }
+
+    function refresh(){
+      const frag = buildEmail(getData());
+      $("previewBox").innerHTML = frag;
+    }
+
+    function downloadDataUrl(dataUrl, filename){
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function downloadJPEG(){
+      const btn = $("downloadJpgBtn");
+      btn.disabled = true;
+      btn.textContent = "A gerar JPEG...";
+
+      try{
+        const target = $("previewBox");
+        await new Promise(r => setTimeout(r, 260));
+
+        const w = target.scrollWidth;
+        const h = target.scrollHeight;
+
+        const canvas = await html2canvas(target, {
+          backgroundColor: "#ffffff",
+          scale: 3,
+          useCORS: true,
+          allowTaint: false,
+          logging: false,
+          width: w,
+          height: h,
+          windowWidth: w,
+          windowHeight: h,
+          scrollX: 0,
+          scrollY: 0
+        });
+
+        const jpeg = canvas.toDataURL("image/jpeg", 0.95);
+        const safeName = (String($("fullName").value || "boas_vindas").trim() || "boas_vindas")
+          .replaceAll(" ", "_")
+          .replaceAll("/", "_");
+        downloadDataUrl(jpeg, "DREAMMEDIA_boas_vindas_" + safeName + ".jpg");
+      }catch(err){
+        alert("Falha ao gerar o JPEG. Se a imagem do logo nao carregar no preview, e por bloqueio de CORS. Para export sem erro, use foto local e, se necessario, o programador pode embutir o SVG do logo como base64.");
+      }finally{
+        btn.disabled = false;
+        btn.textContent = "Baixar JPEG";
+      }
+    }
+
+    $("pickPhotoBtn").addEventListener("click", () => $("photoFile").click());
+    $("photoFile").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      if(currentPhotoUrl && currentPhotoUrl.startsWith("blob:")) URL.revokeObjectURL(currentPhotoUrl);
+      currentPhotoUrl = URL.createObjectURL(f);
+      refresh();
+    });
+
+    ["greeting","firstName","fullName","role","welcomeText","department","reportsTo","phone","email","prevRole","aboutText","jobDesc"]
+      .forEach(id => {
+        $(id).addEventListener("input", refresh);
+        $(id).addEventListener("change", refresh);
+      });
+
+    $("downloadJpgBtn").addEventListener("click", downloadJPEG);
+
+    refresh();
+  </script>
+</body>
+</html>
