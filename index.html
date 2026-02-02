@@ -181,6 +181,30 @@
 </head>
 
 <body>
+    <script>
+  const senhaCorreta = "dreammedia.rh";
+  const senhaDigitada = prompt("Digite a senha para acessar");
+
+  if (senhaDigitada !== senhaCorreta) {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-family:Montserrat, Arial, sans-serif;
+        background:#0b0b0b;
+        color:#fff;
+        text-align:center;
+      ">
+        <div>
+          <h2>Acesso restrito</h2>
+          <p>Senha incorreta</p>
+        </div>
+      </div>
+    `;
+  }
+</script>
   <div class="wrap">
 
     <div class="topbar">
